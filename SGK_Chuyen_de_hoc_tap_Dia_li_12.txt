@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chinh Phục Địa Lí 11</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #f59e0b;
+      --bg: #f0fdfa;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --correct: #16a34a;
+      --correct-bg: #dcfce7;
+      --wrong: #dc2626;
+      --wrong-bg: #fee2e2;
+      --shadow: 0 12px 30px rgba(15, 118, 110, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0fdfa 55%, #ecfdf5 100%);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      line-height: 1.5;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid rgba(15, 118, 110, 0.12);
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+      color: #ffffff;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 1.7rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      opacity: 0.9;
+    }
+
+    .sound-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .sound-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .screen {
+      display: none;
+      padding: 24px 22px 28px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Màn hình bắt đầu */
+    .intro-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .intro-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .intro-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 16px; /* Tránh tự phóng to trên iPhone */
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      background: #ffffff;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+    }
+
+    .error-msg {
+      color: var(--wrong);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      min-height: 20px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.2s, opacity 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-amber {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #fcd34d;
+    }
+
+    .btn-amber:hover {
+      background: #fde68a;
+    }
+
+    /* Màn hình chơi game */
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hud-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .hud-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .hud-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0f766e, #0284c7);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .topic-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 13px 15px;
+      font-size: 0.98rem;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .option-btn.correct {
+      border-color: var(--correct);
+      background: var(--correct-bg);
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--correct);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--wrong);
+      background: var(--wrong-bg);
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--wrong);
+      color: #ffffff;
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.93rem;
+      border-left: 4px solid var(--primary);
+      background: #f8fafc;
+    }
+
+    .feedback-box.show {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .feedback-box.ok {
+      background: #f0fdf4;
+      border-left-color: var(--correct);
+    }
+
+    .feedback-box.bad {
+      background: #fef2f2;
+      border-left-color: var(--wrong);
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .next-wrap {
+      margin-top: 16px;
+      display: none;
+    }
+
+    .next-wrap.show {
+      display: block;
+    }
+
+    /* Màn hình kết quả */
+    .result-hero {
+      text-align: center;
+      padding: 14px 10px 18px;
+    }
+
+    .result-emoji {
+      font-size: 3rem;
+      margin-bottom: 6px;
+    }
+
+    .result-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .result-player {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 8px;
+      text-align: center;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+    }
+
+    .stat-card span {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .save-status {
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 16px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .save-status.success {
+      background: var(--correct-bg);
+      color: #166534;
+    }
+
+    .save-status.error {
+      background: var(--wrong-bg);
+      color: #991b1b;
+    }
+
+    /* Modal Bảng xếp hạng */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 600px;
+      max-height: 86dvh;
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+      color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 {
+      font-size: 1.1rem;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-actions {
+      padding: 12px 18px 16px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      gap: 10px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      position: sticky;
+      top: 0;
+    }
+
+    td.num, th.num {
+      text-align: center;
+    }
+
+    tr.highlight-row {
+      background: #fef9c3;
+      font-weight: 700;
+    }
+
+    .rank-badge {
+      font-weight: 800;
+    }
+
+    .lb-message {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    @media (min-width: 520px) {
+      .btn-group.row {
+        flex-direction: row;
+      }
+      .screen {
+        padding: 28px 30px 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon">🌍</div>
+        <div>
+          <h1>CHINH PHỤC ĐỊA LÍ 11</h1>
+          <p>Trò chơi ôn tập tương tác</p>
+        </div>
+      </div>
+      <button type="button" class="sound-btn" id="soundToggle">🔊 Âm thanh</button>
+    </header>
+
+    <!-- MÀN HÌNH 1: BẮT ĐẦU -->
+    <section class="screen active" id="startScreen">
+      <span class="intro-badge">10 câu hỏi • Tính điểm &amp; thời gian</span>
+      <h2 class="intro-title">Sẵn sàng thử sức kiến thức Địa lí 11?</h2>
+      <p class="intro-desc">
+        Mỗi câu trả lời đúng được <strong>10 điểm</strong> (tối đa 100 điểm). Bằng điểm nhau sẽ xếp hạng theo thời gian làm bài nhanh hơn.
+      </p>
+
+      <div class="form-group">
+        <label for="studentName">Họ và tên học sinh *</label>
+        <input
+          type="text"
+          id="studentName"
+          class="form-control"
+          placeholder="Ví dụ: Nguyễn Văn An"
+          maxlength="60"
+          autocomplete="name"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="studentClass">Chọn lớp *</label>
+        <select id="studentClass" class="form-control">
+          <option value="">-- Chọn lớp của em --</option>
+        </select>
+      </div>
+
+      <div class="error-msg" id="startError"></div>
+
+      <div class="btn-group">
+        <button type="button" class="btn btn-primary" id="startBtn">🚀 Bắt đầu chơi</button>
+        <button type="button" class="btn btn-amber" id="openLbStartBtn">🏆 Xem Bảng xếp hạng (Top 20)</button>
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH 2: CHƠI GAME -->
+    <section class="screen" id="quizScreen">
+      <div class="hud">
+        <div class="hud-box">
+          <div class="hud-label">Câu hỏi</div>
+          <div class="hud-value" id="hudProgress">1/10</div>
+        </div>
+        <div class="hud-box">
+          <div class="hud-label">Điểm số</div>
+          <div class="hud-value" id="hudScore">0</div>
+        </div>
+        <div class="hud-box">
+          <div class="hud-label">Thời gian</div>
+          <div class="hud-value" id="hudTime">0s</div>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="topic-tag" id="questionTopic">Chủ đề</div>
+      <div class="question-text" id="questionText">Nội dung câu hỏi</div>
+
+      <div class="options-list" id="optionsList"></div>
+
+      <div class="feedback-box" id="feedbackBox">
+        <div class="feedback-title" id="feedbackTitle"></div>
+        <div id="feedbackDetail"></div>
+      </div>
+
+      <div class="next-wrap" id="nextWrap">
+        <button type="button" class="btn btn-primary" id="nextBtn">Câu tiếp theo →</button>
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH 3: KẾT QUẢ -->
+    <section class="screen" id="resultScreen">
+      <div class="result-hero">
+        <div class="result-emoji" id="resultEmoji">🎉</div>
+        <h2 class="result-title" id="resultHeading">Hoàn thành xuất sắc!</h2>
+        <p class="result-player" id="resultPlayer"></p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <strong id="finalScore">0</strong>
+          <span>Tổng điểm</span>
+        </div>
+        <div class="stat-card">
+          <strong id="finalCorrect">0/10</strong>
+          <span>Số câu đúng</span>
+        </div>
+        <div class="stat-card">
+          <strong id="finalTime">0s</strong>
+          <span>Thời gian</span>
+        </div>
+      </div>
+
+      <div class="save-status" id="saveStatus">⏳ Đang tự động lưu điểm lên hệ thống...</div>
+
+      <div class="btn-group">
+        <button type="button" class="btn btn-secondary" id="retrySaveBtn" style="display:none;">
+          🔄 Gửi lại điểm
+        </button>
+        <button type="button" class="btn btn-amber" id="openLbResultBtn">
+          🏆 Xem Bảng xếp hạng (Top 20)
+        </button>
+        <button type="button" class="btn btn-primary" id="playAgainBtn">
+          🔁 Chơi lại lượt mới
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL BẢNG XẾP HẠNG -->
+  <div class="modal-overlay" id="lbModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🏆 Bảng xếp hạng Top 20</h2>
+        <button type="button" class="close-btn" id="closeLbBtn" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body" id="lbBody">
+        <div class="lb-message">Đang tải bảng xếp hạng...</div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="refreshLbBtn">🔄 Cập nhật</button>
+        <button type="button" class="btn btn-primary" id="closeLbFooterBtn">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CẤU HÌNH NHANH (Thầy/Cô chỉ cần chỉnh tại khu vực này khi tạo bài mới)
+    // =========================================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzE53ijQw4x9lf7Wbe63humov57PEAbNvb0LC_8cJCsydtDye54XANQPKfo4uItXvLH/exec";
+    const GAME_NAME = "DiaLi11_OnTap";
+    const POINTS_PER_CORRECT = 10;
+
+    // Danh sách lớp hiển thị trong ô chọn
+    const CLASS_LIST = [
+      "11/1", "11/2", "11/3", "11/4", "11/5", "11/6",
+      "11/7", "11/8", "11/9", "11/10", "11/11", "11/12"
+    ];
+
+    // Bộ câu hỏi Địa lí 11 (correctIndex: 0 = A, 1 = B, 2 = C, 3 = D)
+    const QUESTIONS = [
+      {
+        topic: "Kinh tế - xã hội thế giới",
+        question: "Đặc điểm nổi bật về kinh tế của nhóm nước phát triển là gì?",
+        options: [
+          "GNI/người cao, ngành dịch vụ chiếm tỉ trọng lớn nhất trong cơ cấu GDP.",
+          "GNI/người thấp, ngành nông nghiệp chiếm tỉ trọng chủ yếu trong GDP.",
+          "Tốc độ tăng trưởng GDP rất cao nhưng chỉ số HDI ở mức thấp.",
+          "Cơ cấu kinh tế chuyển dịch chậm, phụ thuộc hoàn toàn vào khai khoáng."
+        ],
+        correctIndex: 0,
+        explanation: "Nhóm nước phát triển có GNI/người cao, HDI rất cao và cơ cấu kinh tế nổi bật với tỉ trọng dịch vụ lớn nhất."
+      },
+      {
+        topic: "Toàn cầu hóa & Khu vực hóa",
+        question: "Tổ chức thương mại quốc tế lớn nhất toàn cầu có tên viết tắt là gì?",
+        options: ["IMF", "WTO", "WB", "FAO"],
+        correctIndex: 1,
+        explanation: "WTO (World Trade Organization) là Tổ chức Thương mại Thế giới."
+      },
+      {
+        topic: "Toàn cầu hóa kinh tế",
+        question: "Đâu là một trong những biểu hiện rõ nét của toàn cầu hóa kinh tế hiện nay?",
+        options: [
+          "Các quốc gia đóng cửa thị trường nội địa để tự cung tự cấp.",
+          "Thương mại quốc tế giảm sút mạnh qua các thập kỉ.",
+          "Các công ty đa quốc gia giữ vai trò ngày càng lớn trong nền kinh tế thế giới.",
+          "Các dòng vốn đầu tư nước ngoài bị hạn chế tối đa giữa các châu lục."
+        ],
+        correctIndex: 2,
+        explanation: "Toàn cầu hóa kinh tế thể hiện qua thương mại phát triển mạnh, đầu tư tăng nhanh, thị trường tài chính mở rộng và vai trò lớn của các công ty đa quốc gia."
+      },
+      {
+        topic: "Khu vực Mỹ La-tinh",
+        question: "Dãy núi trẻ cao và đồ sộ kéo dài dọc bờ tây lục địa Nam Mỹ thuộc khu vực Mỹ La-tinh là dãy núi nào?",
+        options: ["Hi-ma-lay-a", "Coóc-đi-e", "An-đét", "An-pơ"],
+        correctIndex: 2,
+        explanation: "Dãy An-đét (Andes) chạy dọc phía tây Nam Mỹ, là dãy núi lục địa dài nhất thế giới."
+      },
+      {
+        topic: "Khu vực Mỹ La-tinh",
+        question: "Rừng nhiệt đới rộng lớn nhất thế giới, được ví như \"lá phổi xanh\" của Trái Đất, nằm ở lưu vực sông nào?",
+        options: ["Sông Nin", "Sông A-ma-dôn", "Sông Mi-xi-xi-pi", "Sông Mê Công"],
+        correctIndex: 1,
+        explanation: "Đồng bằng A-ma-dôn (Amazon) ở Nam Mỹ sở hữu khu rừng mưa nhiệt đới rộng lớn nhất hành tinh."
+      },
+      {
+        topic: "Liên minh châu Âu (EU)",
+        question: "Đồng tiền chung đang được sử dụng tại phần lớn các quốc gia thành viên Liên minh châu Âu (EU) là gì?",
+        options: ["Đô la (USD)", "Bảng Anh (GBP)", "Ơ-rô (EUR)", "Yên (JPY)"],
+        correctIndex: 2,
+        explanation: "Đồng Ơ-rô (Euro) là đồng tiền chung của Khu vực đồng tiền chung châu Âu thuộc EU."
+      },
+      {
+        topic: "Khu vực Đông Nam Á",
+        question: "Quốc gia nào sau đây ở khu vực Đông Nam Á không tiếp giáp với biển?",
+        options: ["Cam-pu-chia", "Lào", "Mi-an-ma", "Thái Lan"],
+        correctIndex: 1,
+        explanation: "Lào là quốc gia duy nhất ở khu vực Đông Nam Á không có đường bờ biển."
+      },
+      {
+        topic: "Khu vực Đông Nam Á",
+        question: "Hiệp hội các quốc gia Đông Nam Á (ASEAN) được thành lập vào năm nào?",
+        options: ["1957", "1967", "1975", "1995"],
+        correctIndex: 1,
+        explanation: "ASEAN được thành lập ngày 8/8/1967 tại Băng Cốc (Thái Lan) với 5 nước sáng lập ban đầu."
+      },
+      {
+        topic: "Khu vực Tây Nam Á",
+        question: "Tài nguyên khoáng sản có trữ lượng lớn hàng đầu thế giới ở khu vực Tây Nam Á là gì?",
+        options: [
+          "Than đá và quặng sắt",
+          "Thiếc và bô-xít",
+          "Dầu mỏ và khí tự nhiên",
+          "Kim cương và vàng"
+        ],
+        correctIndex: 2,
+        explanation: "Tây Nam Á tập trung trữ lượng dầu mỏ và khí tự nhiên hàng đầu thế giới, đặc biệt quanh khu vực vịnh Péc-xích."
+      },
+      {
+        topic: "Khu vực Tây Nam Á",
+        question: "Khu vực Tây Nam Á có vị trí địa lí chiến lược quan trọng vì nằm ở nơi tiếp giáp của ba châu lục nào?",
+        options: [
+          "Châu Á, châu Âu và châu Phi",
+          "Châu Á, châu Âu và châu Mỹ",
+          "Châu Á, châu Phi và châu Đại Dương",
+          "Châu Âu, châu Phi và châu Mỹ"
+        ],
+        correctIndex: 0,
+        explanation: "Tây Nam Á nằm ở ngã ba của ba châu lục Á – Âu – Phi, gần các tuyến hàng hải huyết mạch như kênh đào Xuy-ê."
+      }
+    ];
+
+    // =========================================================================
+    // 2. XỬ LÝ TRÒ CHƠI & KẾT NỐI GOOGLE SHEETS
+    // =========================================================================
+    const LETTERS = ["A", "B", "C", "D"];
+
+    let playerName = "";
+    let playerClass = "";
+    let currentIndex = 0;
+    let score = 0;
+    let correctCount = 0;
+    let accumulatedMs = 0;
+    let questionStartMs = 0;
+    let timerInterval = null;
+    let finalTimeSeconds = 0;
+    let soundEnabled = true;
+    let audioCtx = null;
+    let isSubmitting = false;
+    let lastSubmittedRecord = null;
+
+    // DOM Elements
+    const startScreen = document.getElementById("startScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+
+    const studentNameInput = document.getElementById("studentName");
+    const studentClassSelect = document.getElementById("studentClass");
+    const startError = document.getElementById("startError");
+
+    const hudProgress = document.getElementById("hudProgress");
+    const hudScore = document.getElementById("hudScore");
+    const hudTime = document.getElementById("hudTime");
+    const progressFill = document.getElementById("progressFill");
+    const questionTopic = document.getElementById("questionTopic");
+    const questionText = document.getElementById("questionText");
+    const optionsList = document.getElementById("optionsList");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const feedbackTitle = document.getElementById("feedbackTitle");
+    const feedbackDetail = document.getElementById("feedbackDetail");
+    const nextWrap = document.getElementById("nextWrap");
+    const nextBtn = document.getElementById("nextBtn");
+
+    const resultEmoji = document.getElementById("resultEmoji");
+    const resultHeading = document.getElementById("resultHeading");
+    const resultPlayer = document.getElementById("resultPlayer");
+    const finalScoreEl = document.getElementById("finalScore");
+    const finalCorrectEl = document.getElementById("finalCorrect");
+    const finalTimeEl = document.getElementById("finalTime");
+    const saveStatus = document.getElementById("saveStatus");
+    const retrySaveBtn = document.getElementById("retrySaveBtn");
+
+    const lbModal = document.getElementById("lbModal");
+    const lbBody = document.getElementById("lbBody");
+    const soundToggle = document.getElementById("soundToggle");
+
+    // Khởi tạo danh sách lớp
+    CLASS_LIST.forEach((cls) => {
+      const opt = document.createElement("option");
+      opt.value = cls;
+      opt.textContent = "Lớp " + cls;
+      studentClassSelect.appendChild(opt);
+    });
+
+    // Âm thanh phản hồi nhẹ bằng Web Audio API (không cần file mp3 ngoài)
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+
+        const playNote = (freq, startOffset, duration, wave = "sine", vol = 0.12) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, now + startOffset);
+          gain.gain.setValueAtTime(vol, now + startOffset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + startOffset + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + startOffset);
+          osc.stop(now + startOffset + duration);
+        };
+
+        if (type === "correct") {
+          playNote(523.25, 0, 0.14);
+          playNote(659.25, 0.1, 0.22);
+        } else if (type === "wrong") {
+          playNote(240, 0, 0.22, "triangle", 0.14);
+        } else if (type === "finish") {
+          playNote(523.25, 0, 0.15);
+          playNote(659.25, 0.12, 0.15);
+          playNote(783.99, 0.24, 0.3);
+        }
+      } catch (e) {
+        // Bỏ qua nếu trình duyệt chặn âm thanh
+      }
+    }
+
+    soundToggle.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggle.textContent = soundEnabled ? "🔊 Âm thanh" : "🔇 Đã tắt tiếng";
+    });
+
+    function showScreen(target) {
+      [startScreen, quizScreen, resultScreen].forEach((s) => s.classList.remove("active"));
+      target.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Bắt đầu chơi
+    document.getElementById("startBtn").addEventListener("click", () => {
+      const nameVal = studentNameInput.value.trim();
+      const classVal = studentClassSelect.value.trim();
+
+      if (!nameVal) {
+        startError.textContent = "Vui lòng nhập Họ và tên trước khi bắt đầu.";
+        studentNameInput.focus();
+        return;
+      }
+      if (!classVal) {
+        startError.textContent = "Vui lòng chọn Lớp của em.";
+        studentClassSelect.focus();
+        return;
+      }
+
+      startError.textContent = "";
+      playerName = nameVal;
+      playerClass = classVal;
+      startNewGame();
+    });
+
+    function startNewGame() {
+      currentIndex = 0;
+      score = 0;
+      correctCount = 0;
+      accumulatedMs = 0;
+      finalTimeSeconds = 0;
+      lastSubmittedRecord = null;
+      showScreen(quizScreen);
+      renderQuestion();
+    }
+
+    function startQuestionTimer() {
+      stopQuestionTimer();
+      questionStartMs = Date.now();
+      timerInterval = setInterval(() => {
+        const currentSec = Math.floor((accumulatedMs + (Date.now() - questionStartMs)) / 1000);
+        hudTime.textContent = currentSec + "s";
+      }, 250);
+    }
+
+    function stopQuestionTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      const total = QUESTIONS.length;
+
+      hudProgress.textContent = `${currentIndex + 1}/${total}`;
+      hudScore.textContent = score;
+      hudTime.textContent = Math.floor(accumulatedMs / 1000) + "s";
+      progressFill.style.width = `${(currentIndex / total) * 100}%`;
+
+      questionTopic.textContent = q.topic;
+      questionText.textContent = `Câu ${currentIndex + 1}: ${q.question}`;
+
+      feedbackBox.className = "feedback-box";
+      nextWrap.classList.remove("show");
+      nextBtn.textContent = currentIndex === total - 1 ? "Xem kết quả 🏁" : "Câu tiếp theo →";
+
+      optionsList.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.innerHTML = `
+          <span class="option-letter">${LETTERS[idx]}</span>
+          <span>${escapeHtml(optText)}</span>
+        `;
+        btn.addEventListener("click", () => handleAnswer(idx));
+        optionsList.appendChild(btn);
+      });
+
+      startQuestionTimer();
+    }
+
+    function handleAnswer(selectedIdx) {
+      // Dừng đồng hồ khi học sinh đã chọn đáp án để thoải mái đọc giải thích
+      accumulatedMs += Date.now() - questionStartMs;
+      stopQuestionTimer();
+      hudTime.textContent = Math.floor(accumulatedMs / 1000) + "s";
+
+      const q = QUESTIONS[currentIndex];
+      const allBtns = optionsList.querySelectorAll(".option-btn");
+      allBtns.forEach((b) => (b.disabled = true));
+
+      const isCorrect = selectedIdx === q.correctIndex;
+      allBtns[q.correctIndex].classList.add("correct");
+
+      if (isCorrect) {
+        score += POINTS_PER_CORRECT;
+        correctCount += 1;
+        hudScore.textContent = score;
+        playTone("correct");
+        feedbackBox.className = "feedback-box show ok";
+        feedbackTitle.textContent = `✅ Chính xác! (+${POINTS_PER_CORRECT} điểm)`;
+      } else {
+        allBtns[selectedIdx].classList.add("wrong");
+        playTone("wrong");
+        feedbackBox.className = "feedback-box show bad";
+        feedbackTitle.textContent = `❌ Chưa chính xác! Đáp án đúng là ${LETTERS[q.correctIndex]}.`;
+      }
+
+      feedbackDetail.textContent = q.explanation;
+      progressFill.style.width = `${((currentIndex + 1) / QUESTIONS.length) * 100}%`;
+      nextWrap.classList.add("show");
+    }
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex += 1;
+        renderQuestion();
+      } else {
+        finishGame();
+      }
+    });
+
+    function finishGame() {
+      stopQuestionTimer();
+      playTone("finish");
+
+      finalTimeSeconds = Math.max(1, Math.round(accumulatedMs / 1000));
+      const maxScore = QUESTIONS.length * POINTS_PER_CORRECT;
+      const ratio = score / maxScore;
+
+      if (ratio >= 0.9) {
+        resultEmoji.textContent = "🏆";
+        resultHeading.textContent = "Xuất sắc! Em nắm rất chắc kiến thức!";
+      } else if (ratio >= 0.7) {
+        resultEmoji.textContent = "🎉";
+        resultHeading.textContent = "Làm tốt lắm! Tiếp tục phát huy nhé!";
+      } else if (ratio >= 0.5) {
+        resultEmoji.textContent = "👍";
+        resultHeading.textContent = "Khá ổn! Cố gắng luyện thêm để đạt điểm tối đa!";
+      } else {
+        resultEmoji.textContent = "📚";
+        resultHeading.textContent = "Cùng ôn lại bài và thử sức thêm lượt nữa nhé!";
+      }
+
+      resultPlayer.textContent = `${playerName} — Lớp ${playerClass}`;
+      finalScoreEl.textContent = `${score}/${maxScore}`;
+      finalCorrectEl.textContent = `${correctCount}/${QUESTIONS.length}`;
+      finalTimeEl.textContent = `${finalTimeSeconds}s`;
+
+      showScreen(resultScreen);
+      submitScore();
+    }
+
+    // Tự động gửi điểm lên Google Sheets
+    async function submitScore() {
+      if (isSubmitting) return;
+      isSubmitting = true;
+      retrySaveBtn.style.display = "none";
+      saveStatus.className = "save-status";
+      saveStatus.textContent = "⏳ Đang tự động lưu điểm lên bảng xếp hạng...";
+
+      const payload = {
+        name: playerName,
+        className: playerClass,
+        score: score,
+        time: finalTimeSeconds,
+        game: GAME_NAME
+      };
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (data && data.status === "error") throw new Error(data.message || "Lỗi Apps Script");
+
+        lastSubmittedRecord = payload;
+        saveStatus.className = "save-status success";
+        saveStatus.textContent = "✅ Đã lưu điểm thành công vào hệ thống!";
+      } catch (err) {
+        saveStatus.className = "save-status error";
+        saveStatus.textContent = "⚠️ Chưa gửi được điểm (kiểm tra mạng rồi bấm Gửi lại).";
+        retrySaveBtn.style.display = "inline-flex";
+      } finally {
+        isSubmitting = false;
+      }
+    }
+
+    retrySaveBtn.addEventListener("click", submitScore);
+    document.getElementById("playAgainBtn").addEventListener("click", startNewGame);
+
+    // =========================================================================
+    // 3. BẢNG XẾP HẠNG TOP 20 TRỰC TIẾP TỪ GOOGLE SHEETS
+    // =========================================================================
+    function openLeaderboard() {
+      lbModal.classList.add("open");
+      loadLeaderboard();
+    }
+
+    function closeLeaderboard() {
+      lbModal.classList.remove("open");
+    }
+
+    async function loadLeaderboard() {
+      lbBody.innerHTML = `<div class="lb-message">⏳ Đang tải bảng xếp hạng Top 20...</div>`;
+      try {
+        const url = SCRIPT_URL + "?game=" + encodeURIComponent(GAME_NAME);
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const list = await res.json();
+
+        if (!Array.isArray(list) || list.length === 0) {
+          lbBody.innerHTML = `<div class="lb-message">Chưa có lượt chơi nào. Hãy là người đầu tiên ghi danh! 🚀</div>`;
+          return;
+        }
+
+        const top20 = list.slice(0, 20);
+        let highlightedOnce = false;
+
+        const rowsHtml = top20.map((item, idx) => {
+          const rank = idx + 1;
+          const rankDisplay = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : rank;
+
+          let isMe = false;
+          if (
+            !highlightedOnce &&
+            lastSubmittedRecord &&
+            String(item.name) === lastSubmittedRecord.name &&
+            String(item.className) === lastSubmittedRecord.className &&
+            Number(item.score) === lastSubmittedRecord.score &&
+            Number(item.time) === lastSubmittedRecord.time
+          ) {
+            isMe = true;
+            highlightedOnce = true;
+          }
+
+          return `
+            <tr class="${isMe ? "highlight-row" : ""}">
+              <td class="num rank-badge">${rankDisplay}</td>
+              <td>${escapeHtml(item.name)}</td>
+              <td class="num">${escapeHtml(item.className)}</td>
+              <td class="num"><strong>${Number(item.score) || 0}</strong></td>
+              <td class="num">${Number(item.time) || 0}s</td>
+            </tr>
+          `;
+        }).join("");
+
+        lbBody.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="num">Hạng</th>
+                  <th>Họ và tên</th>
+                  <th class="num">Lớp</th>
+                  <th class="num">Điểm</th>
+                  <th class="num">Thời gian</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        `;
+      } catch (err) {
+        lbBody.innerHTML = `<div class="lb-message">⚠️ Không tải được bảng xếp hạng. Vui lòng bấm "Cập nhật" để thử lại.</div>`;
+      }
+    }
+
+    document.getElementById("openLbStartBtn").addEventListener("click", openLeaderboard);
+    document.getElementById("openLbResultBtn").addEventListener("click", openLeaderboard);
+    document.getElementById("closeLbBtn").addEventListener("click", closeLeaderboard);
+    document.getElementById("closeLbFooterBtn").addEventListener("click", closeLeaderboard);
+    document.getElementById("refreshLbBtn").addEventListener("click", loadLeaderboard);
+
+    lbModal.addEventListener("click", (e) => {
+      if (e.target === lbModal) closeLeaderboard();
+    });
+  </script>
+</body>
+</html>
